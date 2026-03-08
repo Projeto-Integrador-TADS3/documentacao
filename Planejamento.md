@@ -214,4 +214,43 @@ erDiagram
 *   **Mobile (Expo):** Focar em usabilidade. Telas simples, botões grandes para ações em campo.
 *   **Banco:** PostgreSQL ou MySQL.
 
+---
+
+## 4. Infraestrutura AWS
+
+O sistema será hospedado na **Amazon Web Services (AWS)** para garantir escalabilidade, segurança e alta disponibilidade.
+
+### Serviços AWS Utilizados
+
+| Serviço | Finalidade |
+|---------|-----------|
+| **EC2** | Hospedagem da API (Backend) |
+| **RDS** | Banco de dados gerenciado (PostgreSQL/MySQL) |
+| **S3** | Armazenamento de imagens (equipamentos, clientes) |
+
+### 🏁 Sprint 5: Deploy e Infraestrutura AWS (Semana 16 a 18)
+
+**Objetivo:** Publicar o sistema na AWS e configurar infraestrutura de produção.
+
+*   **User Stories:**
+    *   **US09 - Deploy em Produção:** Sistema acessível na internet.
+    *   **US10 - Backup e Monitoramento:** Garantir disponibilidade e segurança.
+
+*   **Cards de Tarefas:**
+    *   **[Infra]** Criar conta AWS. Configurar EC2 para API.
+    *   **[Infra]** Configurar RDS (PostgreSQL/MySQL).
+    *   **[Infra]** Configurar S3 para armazenamento de imagens.
+    *   **[Backend]** Deploy da API no EC2. Configurar variáveis de ambiente.
+    *   **[Web Next.js]** Deploy (Vercel/Netlify ou EC2). Apontar para API EC2.
+    *   **[Mobile Expo]** Build e publicação na Play Store / App Store (ou EAS Publish).
+
+### Checklist AWS de Produção
+
+- [ ] Criar instância EC2 (t3.micro ou t3.small)
+- [ ] Criar banco RDS (PostgreSQL/MySQL)
+- [ ] Criar bucket S3 para imagens
+- [ ] Configurar Security Groups (firewall)
+- [ ] Configurar SSL/TLS (HTTPS)
+- [ ] Configurar domínio (opcional)
+
 Este planejamento está alinhado com o prazo de faculdade e divide bem o trabalho entre os 4 membros!
