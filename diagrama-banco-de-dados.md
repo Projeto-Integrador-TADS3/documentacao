@@ -25,15 +25,24 @@ Como a arquitetura é separada (Web/Mobile/Backend), o banco de dados é o ponto
 | `phone` | string | Telefone |
 | `address` | string | Endereço completo |
 
-### 3. EQUIPMENTS (Equipamentos)
+### 3. MANUFACTURERS (Fabricantes)
+| Campo | Tipo | Descrição |
+|-------|------|-----------|
+| `id` | PK | Identificador único |
+| `name` | string | Nome do fabricante |
+
+### 4. EQUIPMENTS (Equipamentos)
 | Campo | Tipo | Descrição |
 |-------|------|-----------|
 | `id` | PK | Identificador único |
 | `name` | string | Nome do equipamento |
-| `manufacturer` | string | Fabricante |
+| `manufacturer_id` | FK | Referência para MANUFACTURERS |
 | `model` | string | Modelo |
+| `requirement` | string(40) | Requisito do equipamento (máx. 40 caracteres) |
+| `scope` | text | Escopo detalhado (editor de texto rico) |
+| `isActive` | boolean | Status ativo/inativo do equipamento |
 
-### 4. SERVICES (Serviços)
+### 5. SERVICES (Serviços)
 | Campo | Tipo | Descrição |
 |-------|------|-----------|
 | `id` | PK | Identificador único |
@@ -43,7 +52,7 @@ Como a arquitetura é separada (Web/Mobile/Backend), o banco de dados é o ponto
 | `deadline_days` | int | Prazo em dias |
 | `type` | enum | ('Interno', 'Externo') |
 
-### 5. PROPOSALS (Propostas)
+### 6. PROPOSALS (Propostas)
 | Campo | Tipo | Descrição |
 |-------|------|-----------|
 | `id` | PK | Identificador único |
@@ -53,7 +62,7 @@ Como a arquitetura é separada (Web/Mobile/Backend), o banco de dados é o ponto
 | `total_price` | Decimal | Valor total da proposta |
 | `created_at` | timestamp | Data de criação |
 
-### 6. PROPOSAL_SERVICES (Itens da Proposta)
+### 7. PROPOSAL_SERVICES (Itens da Proposta)
 | Campo | Tipo | Descrição |
 |-------|------|-----------|
 | `id` | PK | Identificador único |
@@ -67,6 +76,7 @@ Como a arquitetura é separada (Web/Mobile/Backend), o banco de dados é o ponto
 erDiagram
     USERS ||--o{ PROPOSALS : "cria"
     CLIENTS ||--o{ PROPOSALS : "recebe"
+    MANUFACTURERS ||--o{ EQUIPMENTS : "fabrica"
     EQUIPMENTS ||--o{ SERVICES : "possui"
     SERVICES ||--o{ PROPOSAL_SERVICES : "é item de"
     PROPOSALS ||--o{ PROPOSAL_SERVICES : "contém"
@@ -86,10 +96,19 @@ erDiagram
         string phone
     }
 
+    MANUFACTURERS {
+        int id PK
+        string name
+    }
+
     EQUIPMENTS {
         int id PK
         string name
-        string manufacturer
+        int manufacturer_id FK
+        string model
+        string requirement
+        text scope
+        boolean isActive
     }
 
     SERVICES {
