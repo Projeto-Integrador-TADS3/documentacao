@@ -2,7 +2,7 @@
 
 ## Visão Geral da Infraestrutura
 
-Arquitetura AWS completa com VPC, subnets públicas/privadas em duas Availability Zones, EC2 (API .NET C# + Frontend Next.js), RDS (PostgreSQL com Multi-AZ) e S3.
+Arquitetura AWS completa com VPC, subnets públicas/privadas em duas Availability Zones, EC2 (API .NET C# + Frontend React/Vite servido pelo Nginx), RDS (MySQL 8 com Multi-AZ) e S3.
 
 > **Diagrama Visual:** Abra o arquivo `diagrama-cloud-aws.drawio` no [draw.io](https://app.diagrams.net) para visualizar o diagrama com layout e cores adequadas.
 
@@ -12,15 +12,15 @@ Arquitetura AWS completa com VPC, subnets públicas/privadas em duas Availabilit
 
 ```mermaid
 flowchart LR
-    WEB["Web Next.js"]
+    WEB["Web React + Vite"]
     MOB["Mobile Expo"]
-    EC2["EC2\nAPI .NET C#\nFrontend Next.js"]
-    RDS["RDS\nPostgreSQL"]
+    EC2["EC2\nAPI .NET C#\nFrontend Nginx (SPA)"]
+    RDS["RDS\nMySQL 8"]
     S3["S3\nArquivos"]
 
     WEB -->|"HTTPS"| EC2
     MOB -->|"HTTPS"| EC2
-    EC2 -->|"SQL :5432"| RDS
+    EC2 -->|"SQL :3306"| RDS
     EC2 -->|"SDK"| S3
 ```
 
@@ -60,8 +60,7 @@ flowchart LR
 
 | Serviço | Porta | Descrição |
 |---------|-------|-----------|
-| Nginx | 80 / 443 | Reverse Proxy + SSL/TLS |
-| Next.js | 3000 | Frontend Web (Server-Side Rendering) |
+| Nginx | 80 / 443 | Reverse proxy, SSL/TLS e arquivos estáticos do front-end (build do Vite) |
 | .NET API | 5000 | Backend REST API (C#) |
 | systemd | — | Gerenciamento de processos e serviços |
 
@@ -69,13 +68,13 @@ flowchart LR
 
 | Propriedade | Valor |
 |-------------|-------|
-| **Motor** | PostgreSQL 15 |
+| **Motor** | MySQL 8.0 |
 | **Instância** | t3.micro — 1 vCPU, 1 GB RAM |
 | **Storage** | 20 GB gp3 (provisioned IOPS) |
 | **Multi-AZ** | Sim — Failover automático para Standby |
 | **Backup** | Retenção de 7 dias, backup automático diário |
 | **Encryption** | AES-256 em repouso |
-| **Porta** | 5432 |
+| **Porta** | 3306 |
 
 ### 5. S3 - Simple Storage Service
 
@@ -112,7 +111,7 @@ easy-prod-assets/
 
 | Direção | Porta | Origem | Descrição |
 |---------|-------|--------|-----------|
-| Inbound | 5432 | SG-Web | Acesso restrito à EC2 |
+| Inbound | 3306 | SG-Web | Acesso restrito à EC2 |
 | Outbound | All | 0.0.0.0/0 | Patches e atualizações do motor |
 
 ---
