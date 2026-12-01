@@ -5,8 +5,8 @@
 | Dev | Foco |
 |-----|------|
 | Dev 1 | Backend & Infra (API/Banco) |
-| Dev 2 | Frontend Web (Next.js) - Cadastros |
-| Dev 3 | Frontend Web (Next.js) - Propostas & Dashboards |
+| Dev 2 | Frontend Web (React + Vite) - Cadastros |
+| Dev 3 | Frontend Web (React + Vite) - Propostas & Dashboards |
 | Dev 4 | Mobile (Expo) - Consumo da API e Visualização |
 
 ---
@@ -26,7 +26,7 @@
 | Responsável | Tarefa |
 |-------------|--------|
 | **Backend** | Configurar Servidor/DB. Criar tabela `Users`. Endpoints de Login (JWT). |
-| **Web Next.js** | Tela de Login. Layout base (Sidebar/Header). Tela de Cadastro de Usuário. |
+| **Web React** | Tela de Login. Layout base (Sidebar/Header). Tela de Cadastro de Usuário. |
 | **Mobile Expo** | Tela de Login. Navegação (Stack/Drawer). Armazenar Token. |
 
 ---
@@ -48,7 +48,7 @@
 | Responsável | Tarefa |
 |-------------|--------|
 | **Backend** | Models `Equipment` e `Service`. Endpoints CRUD completos. |
-| **Web Next.js** | Telas de formulário de Equipamentos e Serviços (Input complexos, máscaras, tabelas). |
+| **Web React** | Telas de formulário de Equipamentos e Serviços (Input complexos, máscaras, tabelas). |
 | **Mobile Expo** | Tela de lista de serviços (catálogo) para consulta em campo. |
 
 ---
@@ -67,7 +67,7 @@
 | Responsável | Tarefa |
 |-------------|--------|
 | **Backend** | Model `Client`. Endpoints CRUD. |
-| **Web Next.js** | Tela de Cadastro de Clientes (CRUD completo). |
+| **Web React** | Tela de Cadastro de Clientes (CRUD completo). |
 | **Mobile Expo** | Tela de detalhes do cliente (visualização). |
 
 ---
@@ -88,7 +88,7 @@
 | Responsável | Tarefa |
 |-------------|--------|
 | **Backend** | Models `Proposal` e `ProposalItems`. Lógica de soma e salvamento. Endpoint de mudança de status. |
-| **Web Next.js** | Tela "Montar Proposta" (Seletores, Checkboxes). Tela de Dashboard (Lista de propostas). |
+| **Web React** | Tela "Montar Proposta" (Seletores, Checkboxes). Tela de Dashboard (Lista de propostas). |
 | **Mobile Expo** | Tela de detalhes da proposta. Botões rápidos "Aprovar/Reprovar". Lista de minhas propostas. |
 
 ---
@@ -120,17 +120,23 @@
 | Responsável | Tarefa |
 |-------------|--------|
 | **Infra** | Criar conta AWS. Configurar EC2 para API. |
-| **Infra** | Configurar RDS (PostgreSQL/MySQL). |
+| **Infra** | Configurar RDS (MySQL 8). |
 | **Infra** | Configurar S3 para armazenamento de imagens. |
 | **Backend** | Deploy da API no EC2. Configurar variáveis de ambiente. |
-| **Web Next.js** | Deploy (Vercel/Netlify ou EC2). Apontar para API EC2. |
+| **Web React** | Build do Vite servido pelo Nginx no EC2. Proxy de `/api` e `/hubs` para a API. |
 | **Mobile Expo** | Build e publicação na Play Store / App Store (ou EAS Publish). |
 
 ### Checklist AWS
 
 - [ ] Criar instância EC2 (t3.micro ou t3.small)
-- [ ] Criar banco RDS (PostgreSQL/MySQL)
+- [ ] Criar banco RDS (MySQL 8)
 - [ ] Criar bucket S3 para imagens
 - [ ] Configurar Security Groups (firewall)
 - [ ] Configurar SSL/TLS (HTTPS)
 - [ ] Configurar domínio (opcional)
+
+---
+
+## Detalhamento
+
+Estimativas, capacidade do time, dependências e burndown das Sprints 1 a 4 estão em [processo/planejamento-sprints-1-4.md](processo/planejamento-sprints-1-4.md). Critérios de pronto em [processo/dod-dor.md](processo/dod-dor.md).

@@ -1,3 +1,5 @@
+> **Documento histórico** do início do projeto. A arquitetura atual está em [arquitetura.md](arquitetura.md): o front-end web foi feito em React + Vite (não Next.js) e o banco é MySQL 8.
+
 Entendido! Com a adição do **Front-end em Next.js**, a arquitetura fica ainda mais robusta e interessante para o projeto. Agora temos uma separação clara de papéis:
 
 1.  **Next.js (Web):** Provavelmente o painel administrativo (onde é mais fácil cadastrar equipamentos, ver relatórios e gerenciar usuários).

@@ -1,0 +1,75 @@
+/*
+ * Design tokens EASY (issue #30)
+ * Fonte: frontend/easy-web/src/index.css + lib/dashboard-metrics.ts
+ * Valores em HSL sem "hsl()", no padrão shadcn/ui: use como hsl(var(--token)).
+ */
+:root {
+  /* Marca e superfície */
+  --background: 40 20% 97%;
+  --foreground: 0 0% 0%;
+  --card: 40 20% 97%;
+  --card-foreground: 0 0% 0%;
+  --popover: 40 20% 97%;
+  --popover-foreground: 0 0% 0%;
+  --primary: 0 0% 0%;
+  --primary-foreground: 40 20% 97%;
+  --secondary: 40 20% 97%;
+  --secondary-foreground: 0 0% 0%;
+  --muted: 0 0% 90%;
+  --muted-foreground: 0 0% 56%;
+  --accent: 40 20% 94%;
+  --accent-foreground: 0 0% 0%;
+  --border: 0 0% 88%;
+  --input: 0 0% 88%;
+  --ring: 0 0% 0%;
+
+  /* Semânticas */
+  --destructive: 0 60% 60%;
+  --destructive-foreground: 40 20% 97%;
+  --success: 160 84% 39%;            /* #10B981 */
+  --success-foreground: 0 0% 100%;
+  --success-soft: 152 81% 96%;       /* emerald-50 */
+  --success-strong: 163 94% 24%;     /* emerald-700 */
+  --warning: 38 92% 50%;             /* #F59E0B */
+  --warning-foreground: 0 0% 0%;
+  --warning-soft: 48 100% 96%;       /* amber-50 */
+  --warning-strong: 26 90% 37%;      /* amber-700 */
+  --info: 221 83% 53%;               /* #2563EB */
+  --info-foreground: 0 0% 100%;
+  --info-soft: 214 100% 97%;         /* blue-50 */
+  --info-strong: 224 76% 48%;        /* blue-700 */
+  --neutral: 215 16% 47%;            /* #64748B */
+  --neutral-foreground: 0 0% 100%;
+
+  /* Tipografia */
+  --font-heading: 'Montserrat', sans-serif;
+  --font-body: 'Inter', sans-serif;
+
+  /* Forma */
+  --radius: 0.75rem;
+
+  /* Toque (mobile) */
+  --touch-target-min: 44px;
+}
+
+.dark {
+  --background: 0 0% 7%;
+  --foreground: 40 20% 97%;
+  --card: 0 0% 10%;
+  --card-foreground: 40 20% 97%;
+  --popover: 0 0% 10%;
+  --popover-foreground: 40 20% 97%;
+  --primary: 40 20% 97%;
+  --primary-foreground: 0 0% 0%;
+  --secondary: 0 0% 15%;
+  --secondary-foreground: 40 20% 97%;
+  --muted: 0 0% 20%;
+  --muted-foreground: 0 0% 60%;
+  --accent: 0 0% 15%;
+  --accent-foreground: 40 20% 97%;
+  --destructive: 0 62.8% 30.6%;
+  --destructive-foreground: 40 20% 97%;
+  --border: 0 0% 20%;
+  --input: 0 0% 20%;
+  --ring: 40 20% 97%;
+}
