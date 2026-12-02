@@ -14,3 +14,4 @@ Cada arquivo registra uma decisão no formato *Contexto → Decisão → Consequ
 | [0008](0008-trava-de-edicao-de-proposta.md) | Trava de edição de proposta com expiração | Aceita |
 | [0009](0009-ocultacao-de-valores-por-perfil.md) | Ocultação de valores monetários por perfil na serialização | Aceita |
 | [0010](0010-backend-dotnet.md) | Backend em .NET 8 (C#) | Aceita |
+| [0011](0011-servico-cadastrado-pelo-engenheiro.md) | Serviço cadastrado pelo Engenheiro, com selo Anatel vindo do equipamento | Aceita |

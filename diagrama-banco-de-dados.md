@@ -7,7 +7,9 @@
 - **SGBD:** MySQL 8, acessado pelo Entity Framework Core 8 (provedor Pomelo), com migrations aplicadas na inicialização da API.
 - **Chaves:** todas as entidades herdam `BaseModel`: `Id` (GUID), `CreatedAt` e `UpdatedAt` (UTC).
 - **Clientes** são a tabela `Companies` (entidade `CompanyModel`).
-- **Propostas congeladas:** `Proposals`, `ProposalItems` e `ProposalServices` guardam uma cópia dos dados de cliente, contato, equipamento, tecnologia, análise crítica e serviço no momento da emissão (colunas `Client*`, `Contact*`, `Equipment*`, `*AtTime`, `*Version`). As FKs para o catálogo servem apenas para rastreabilidade.
+- **Propostas congeladas:** `Proposals`, `ProposalItems` e `ProposalServices` guardam uma cópia dos dados de cliente, contato, equipamento, tecnologia e serviço no momento da emissão (propostas antigas também guardam a análise crítica, hoje extinta) (colunas `Client*`, `Contact*`, `Equipment*`, `*AtTime`, `*Version`). As FKs para o catálogo servem apenas para rastreabilidade.
+- **Fluxo de serviço:** o Engenheiro cadastra o serviço (equipamento, tecnologia, prazo, horas e tipo) e o Comercial só preenche a seção de preço. Se o equipamento for alterado dentro do serviço, nasce uma nova instância em `Equipments` com `SourceEquipmentId` apontando para a original.
+- **Selo Anatel:** vem de `Equipments.IsAccredited`. Proposta com algum equipamento acreditado recebe o selo automaticamente nos entregáveis. Não há selo Inmetro.
 - **Versionamento:** cadastros com coluna `Version` têm cada versão salva em `EntityVersions` (JSON).
 
 ## Diagrama entidade-relacionamento
@@ -21,8 +23,12 @@ erDiagram
     Companies ||--o{ Proposals : "recebe"
 
     Manufacturers ||--o{ Equipments : "fabrica"
-    CriticalAnalyses ||--o{ Equipments : "define análise de"
+    Manufacturers ||--o{ ManufacturerModels : "tem modelos"
+    ManufacturerModels |o--o{ Equipments : "modelo de"
+    Equipments |o--o{ Equipments : "instância de"
     Equipments ||--o{ EquipmentTechnologies : "tem"
+    Technologies ||--o{ EquipmentTechnologies : "catálogo de"
+    Technologies ||--o{ Services : "tecnologia de"
     Equipments ||--o{ EquipmentPhotos : "tem"
     Equipments ||--o{ Services : "oferece"
     Services ||--o{ ServiceRoleHours : "detalha horas"
@@ -80,30 +86,33 @@ erDiagram
         string Name
         int Version
     }
-    CriticalAnalyses {
+    ManufacturerModels {
         guid Id PK
-        string Title
-        text Content
-        decimal EngineerHours
-        decimal TechnicianHours
-        int Version
+        guid ManufacturerId FK
+        string Name "único por fabricante"
+    }
+    Technologies {
+        guid Id PK
+        string Name UK
     }
     Equipments {
         guid Id PK
         string Name
         guid ManufacturerId FK
-        guid CriticalAnalysisId FK
-        string Model
-        string Requirement
-        text Scope
+        guid ManufacturerModelId FK
+        string Model "cópia do nome do modelo"
+        enum Type "Ensaio | Calibracao"
+        bool IsAccredited
+        guid SourceEquipmentId FK
         bool IsActive
         int Version
     }
     EquipmentTechnologies {
         guid Id PK
         guid EquipmentId FK
-        string Name
-        string Description
+        guid TechnologyId FK
+        string Name "cópia do catálogo"
+        text Description "escopo da tecnologia"
     }
     EquipmentPhotos {
         guid Id PK
@@ -118,7 +127,9 @@ erDiagram
     Services {
         guid Id PK
         guid EquipmentId FK
-        string Description
+        guid TechnologyId FK
+        decimal EngineerHours
+        decimal TechnicianHours
         decimal Price
         decimal BasePrice
         decimal FinancialPrice
@@ -261,11 +272,12 @@ erDiagram
 | `Companies` | `CompanyModel` | Clientes (empresas), CNPJ único |
 | `Contacts` | `ContactModel` | Contatos de cada cliente |
 | `Manufacturers` | `ManufacturerModel` | Fabricantes de equipamentos |
-| `CriticalAnalyses` | `CriticalAnalysisModel` | Análises críticas com horas de engenheiro e técnico |
-| `Equipments` | `EquipmentModel` | Catálogo de equipamentos |
-| `EquipmentTechnologies` | `EquipmentTechnologyModel` | Tecnologias de cada equipamento (nome único por equipamento) |
+| `Equipments` | `EquipmentModel` | Catálogo de equipamentos: tipo (Ensaio/Calibração), acreditado e instância de origem |
+| `ManufacturerModels` | `ManufacturerModelEntry` | Modelos de cada fabricante, sugeridos no cadastro |
+| `Technologies` | `TechnologyModel` | Catálogo de tecnologias (nome único) |
+| `EquipmentTechnologies` | `EquipmentTechnologyModel` | Tecnologias de cada equipamento, com o escopo de cada uma |
 | `EquipmentPhotos` | `EquipmentPhotoModel` | Metadados das fotos; o arquivo fica no S3 (`S3Key`) |
-| `Services` | `ServiceModel` | Serviços (calibração/ensaio) por equipamento, com preços e prazo |
+| `Services` | `ServiceModel` | Serviço = equipamento + tecnologia + tipo, com prazo, horas de engenheiro/técnico e preços. A identificação é "Ensaio (ou Calibração) de {tecnologia} — {equipamento}" |
 | `ServiceRoleHours` | `ServiceRoleHourModel` | Horas e valor-hora por função em cada serviço |
 | `Proposals` | `ProposalModel` | Proposta (cabeçalho), com snapshot do cliente, condições comerciais e revisões |
 | `ProposalItems` | `ProposalItemModel` | Itens: equipamento + tecnologia + quantidades, com snapshot |
@@ -283,4 +295,5 @@ erDiagram
 - `ProposalItems.Subtotal` = soma dos serviços do item × `EquipmentQuantity`.
 - `Proposals.TotalPrice` = soma dos subtotais; `FinalPrice` = `TotalPrice` − `DiscountAmount` (desconto percentual ou em valor, `DiscountType`).
 - `Proposals.MaxDeadlineDays` = maior prazo entre os serviços.
+- `ProposalItems.EngineerHours` e `TechnicianHours` = soma das horas dos serviços do item.
 - Código da proposta gerado por `ProposalCodeGenerator` a partir de `ProposalSequences` (`v{ano}-{número}-serv-crv`).

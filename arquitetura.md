@@ -100,7 +100,7 @@ flowchart TB
     subgraph MOB["App Mobile (Expo)"]
         direction TB
         M_ROUTES["Expo Router<br/>sign-in, (drawer)/(tabs),<br/>equipments, critical-analyses"]
-        M_COMP["components<br/>equipment/*, service/*,<br/>critical-analysis/*, manufacturer/*"]
+        M_COMP["components<br/>equipment/*, service/*,<br/>manufacturer/*"]
         M_HOOKS["hooks (TanStack Query)<br/>use-equipments, use-services,<br/>use-dashboard, use-versions..."]
         M_SVC["services/*<br/>api.ts + adapter.ts + mock.ts<br/>por domínio"]
         M_API["services/api/client.ts<br/>axios + interceptor de refresh"]
@@ -114,9 +114,9 @@ flowchart TB
     subgraph API["Backend (.NET 8)"]
         direction TB
         A_MW["Middleware<br/>JWT Bearer, CORS, ApiExceptionHandler,<br/>ProblemDetails, Swagger"]
-        A_CTRL["Controllers<br/>Auth, Users, Clients, Contacts, Manufacturers,<br/>Equipment, EquipmentPhotos, Services,<br/>CriticalAnalyses, Proposals, PublicProposals,<br/>Dashboard, RoleDashboards, Versions, AuditLogs,<br/>Laboratories, CertificationBodies, Health"]
+        A_CTRL["Controllers<br/>Auth, Users, Clients, Contacts, Manufacturers,<br/>Equipment, EquipmentPhotos, Services,<br/>Proposals, PublicProposals,<br/>Dashboard, RoleDashboards, Versions, AuditLogs,<br/>Laboratories, CertificationBodies, Health"]
         A_MED["MediatR<br/>Commands (Auth, HealthCheck)<br/>Queries (GetStatus)"]
-        A_SVC["Services<br/>ProposalService, RoleDashboardService,<br/>ProposalEditLocks, ProposalShareLinks,<br/>ProposalCodeGenerator, ProposalCsvExporter,<br/>ProposalNotifier, AuthService, TokenService"]
+        A_SVC["Services<br/>ProposalService, RoleDashboardService,<br/>EquipmentCatalog, ProposalEditLocks, ProposalShareLinks,<br/>ProposalCodeGenerator, ProposalCsvExporter,<br/>ProposalNotifier, AuthService, TokenService"]
         A_HUB["Hubs/ProposalsHub<br/>/hubs/proposals"]
         A_UTIL["Utils<br/>MoneySerialization, PriceRedaction,<br/>BrazilTime, PasswordHasher"]
         A_DATA["Data/AppDbContext<br/>EF Core + Migrations"]
